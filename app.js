@@ -2,6 +2,13 @@ if (process.env.NODE_ENV !== "production") {
   require("dotenv").config();
 }
 
+// Stop early with a clear message if required settings are missing
+const missing = ["ATLASDB_URL", "SECRET"].filter((name) => !process.env[name]);
+if (missing.length > 0) {
+  console.error("Missing environment variables: " + missing.join(", "));
+  process.exit(1);
+}
+
 const express = require("express");
 const app = express();
 app.set("trust proxy", 1);
