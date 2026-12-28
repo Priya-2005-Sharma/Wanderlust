@@ -123,7 +123,15 @@ app.all("*", (req, res, next) => {
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
-  const { statusCode = 500, message = "Something went wrong!" } = err;
+  // Mongoose throws a CastError when the ID in the URL is not a valid ObjectId
+  if (err.name === "CastError") err = new ExpressError(404, "Page not found");
+
+  let { statusCode = 500, message } = err;
+  if (statusCode >= 500) {
+    // Keep the details in the server log, not on the page
+    console.error(err);
+    message = "Something went wrong!";
+  }
   res.status(statusCode).render("error.ejs", { message });
 });
 

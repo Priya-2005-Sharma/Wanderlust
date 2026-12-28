@@ -6,7 +6,7 @@
     <div class="card col-6 offset-3 show-card listing-card">
         <img src="<%= listing.image.url %>" class="card-img-top show-img" alt="listing_imaggge">
   <div class="card-body">
-    <p class="card-text">Owned By: <i><%= listing.owner.username %></i></p>
+    <p class="card-text">Owned By: <i><%= listing.owner?.username || "Unknown" %></i></p>
         <p class="card-text"><%= listing.description %> </p>
          <p class="card-text"> &#8377;<%= listing.price.toLocaleString("en-IN") %> </p>
         <p class="card-text"><%= listing.location %></p>
@@ -17,7 +17,7 @@
 
  <br>
 </div>
-<% if(currUser && listing.owner._id.equals(currUser._id)) { %>
+<% if(currUser && listing.owner?._id.equals(currUser._id)) { %>
  <div class="btns"> -
     <a href="/listings/<%= listing._id %>/edit" class="btn btn-dark edit-btn  col-1 offset-3 ">Edit</a>
     <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE" style="display: inline;">
@@ -62,7 +62,7 @@
    <% for(review of listing.reviews){ %>
     <div class="card col-5 ms-3 mb-3"> 
       <div class="card-body">
-        <h5 class="card-title">@<%= review.author.username %></h5>
+        <h5 class="card-title">@<%= review.author?.username || "Unknown" %></h5>
          <p class="starability-result card-text" data-rating="<%= review.rating %>"></p>
         <p class="card-text"><%= review.comment %></p>
       </div>
