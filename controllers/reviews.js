@@ -4,6 +4,10 @@
 
  module.exports.createReview = async(req,res)=>{
     let listing=await Listing.findById(req.params.id);
+    if(!listing){
+        req.flash("error","This listing does not exist");
+        return res.redirect("/listings");
+    }
     let newReview=new Review(req.body.review);
     newReview.author=req.user._id;
     listing.reviews.push(newReview);
