@@ -69,7 +69,8 @@ module.exports.createListing = async (req, res, next) => {
        return  res.redirect("/listings");
      }
 
-     let originalImageUrl = listing.image.url;
+     // A listing can be saved without a photo, so the url may be missing
+     let originalImageUrl = listing.image.url || "";
      originalImageUrl = originalImageUrl.replace("/upload","/upload/w_250");
      res.render("listings/edit.ejs",{ listing, originalImageUrl});
  };
