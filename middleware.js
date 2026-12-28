@@ -5,7 +5,6 @@ const wrapAsync=require("./utils/wrapAsync.js");
 const { listingSchema,reviewSchema } = require("./schema.js");
 
 module.exports.isLoggedIn = (req,res,next)=>{
-    console.log(req.user);
     if(!req.isAuthenticated()){
         req.session.redirectUrl = req.originalUrl;
         req.flash("error","You Must be logged in to create Listing!");
