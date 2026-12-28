@@ -8,13 +8,14 @@ I built this while following the Apna College Delta course. The idea, the overal
 
 - Sign up, log in and log out, with sessions stored in MongoDB
 - Browse all listings and open one to see its details and reviews
+- Search listings by title, location or country
 - Logged-in users can create a listing with an image, which is uploaded to Cloudinary
 - Only a listing's owner can edit or delete it
 - Logged-in users can leave a review with a star rating, and only its author can delete it
 - Listing and review forms are validated on the server with Joi
 - A switch on the listings page shows or hides a "+18% GST" note
 
-The search box, the category filters and the Privacy and Terms links in the footer are only there for looks. They do not work yet.
+The category filters and the Privacy and Terms links in the footer are only there for looks. They do not work yet.
 
 ## Built with
 

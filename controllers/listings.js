@@ -3,9 +3,16 @@ const Listing=require("../models/listing");
 
 
 module.exports.index= async (req,res) => {
-    const allListings= await Listing.find({});
-    console.log(allListings);
-    res.render("listings/index.ejs",{ allListings });
+    const search = String(req.query.q || "").trim();
+    let filter = {};
+    if(search){
+        // Escape special characters so the text is matched exactly as typed
+        const safeText = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const matches = { $regex: safeText, $options: "i" };
+        filter = { $or: [{ title: matches }, { location: matches }, { country: matches }] };
+    }
+    const allListings= await Listing.find(filter);
+    res.render("listings/index.ejs",{ allListings, search });
 };
 
 module.exports.renderNewForm = (req,res) => {
