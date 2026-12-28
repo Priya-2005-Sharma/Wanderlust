@@ -72,5 +72,4 @@ You need Node.js 24, a MongoDB database (local or Atlas) and a free Cloudinary a
 ## Known limitations
 
 - There are no automated tests.
-- Logging out is a plain link (a GET request). It should be a POST form.
 - `npm audit` still reports issues in the MongoDB and Cloudinary packages. Fixing them needs major version upgrades.
